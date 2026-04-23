@@ -27,7 +27,7 @@ class GridAlgorithm(BaseAlgorithm):
         self.max_steps = max_steps
 
     def get_session(self, space, service: ThreadService) -> 'GridSession':
-        return GridSession(self, space, service)
+        pass
 
 
 class GridSession(BaseSession):
@@ -60,38 +60,4 @@ class GridSession(BaseSession):
         pass
 
     def _run(self):
-        alloc_n, remain_n = 0, self._alloc_count * 1.0
-        for vitem in self._ordered_vsp:
-            space = vitem.space
-            if isinstance(space, (ContinuousSpace, SeparateSpace)):
-                alloc_n += 1
-            remain_n /= space.length
-
-        dim_alloc: List[Tuple[Union[int, float], ...]] = []
-        for vitem in self._ordered_vsp:
-            space = vitem.space
-            if isinstance(space, (ContinuousSpace, SeparateSpace)):
-                alloc_length = max(space.length * remain_n ** (1 / alloc_n), 1)
-                if space.count is not None:
-                    alloc_length = min(alloc_length, space.count)
-                alloc_length = int(round(alloc_length))
-
-                if isinstance(space, ContinuousSpace):
-                    dim_alloc.append(allocate_continuous(space, alloc_length))
-                else:
-                    dim_alloc.append(allocate_separate(space, alloc_length))
-
-                alloc_n -= 1
-                remain_n /= alloc_length / space.length
-            elif isinstance(space, FixedSpace):
-                dim_alloc.append(allocate_fixed(space))
-            else:
-                raise TypeError(f'Unknown space type - {repr(space)}.')  # pragma: no cover
-
-        odim_alloc = [v for _, v in sorted(zip(self._order_map, dim_alloc))]  # reorder the values
-        final_alloc = [tuple(hv.trans(item) for item in v) for hv, v in zip(self.vsp, odim_alloc)]
-        for tpl in nested_for(*final_alloc):
-            try:
-                self._put_via_space(tuple(tpl))
-            except ServiceNoLongerAccept:  # server is down
-                break
+        pass

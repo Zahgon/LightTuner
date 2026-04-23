@@ -11,7 +11,7 @@ class HyperValue:
 
     @property
     def space(self) -> BaseSpace:
-        return self.__space
+        pass
 
     def trans(self, x):
         v = x

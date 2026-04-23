@@ -14,9 +14,7 @@ def hyper_to_bound(hv: HyperValue) -> Tuple[Tuple[float, float], Callable]:
         _start, _step = space.start, space.step
 
         def _trans(x):
-            rx = int(min(math.floor(x), n - 1))
-            ax = _start + rx * _step
-            return hv.trans(ax)
+            pass
 
         return (0.0, float(n)), _trans
     elif isinstance(space, FixedSpace):

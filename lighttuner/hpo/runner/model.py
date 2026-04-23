@@ -18,7 +18,7 @@ class _IResultMetrics:
 
     @property
     def task_id(self) -> int:
-        return self.__task.task_id
+        pass
 
     @property
     def config(self):
@@ -26,7 +26,7 @@ class _IResultMetrics:
 
     @property
     def metrics(self) -> dict:
-        return self.__metrics
+        pass
 
 
 class RunResult(_IResultMetrics):
@@ -38,19 +38,15 @@ class RunResult(_IResultMetrics):
 
     @property
     def retval(self) -> Any:
-        return self.__retval
+        pass
 
     @property
     def _full_value(self):
-        return {
-            'config': self.config,
-            'return': self.__retval,
-            'metrics': self.metrics,
-        }
+        pass
 
     @property
     def value(self):
-        return self.__rvalue(self._full_value)
+        pass
 
     def get(self, r):
         return _to_callable(r)(self._full_value)

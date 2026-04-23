@@ -16,24 +16,13 @@ from ...utils import ThreadService, ServiceNoLongerAccept
 class BayesConfigure(BaseConfigure):
 
     def init_steps(self, steps: int):
-        self._settings['init_steps'] = steps
-        return self
+        pass
 
     def set_utils(self, acq=..., kappa=..., kappa_decay=..., kappa_decay_delay=..., xi=...):
-        new_values = {
-            key: value
-            for key, value in
-            dict(acq=acq, kappa=kappa, kappa_decay=kappa_decay, kappa_decay_delay=kappa_decay_delay, xi=xi)
-            if value is not Ellipsis
-        }
-        self._settings.update(new_values)
-        return self
+        pass
 
     def set_gp_params(self, **gp_params):
-        gps = self._settings.get('gp_params', None) or {}
-        gps.update(gp_params)
-        self._settings['gp_params'] = gps
-        return self
+        pass
 
 
 class BayesAlgorithm(BaseAlgorithm):
@@ -62,7 +51,7 @@ class BayesAlgorithm(BaseAlgorithm):
         self.gp_params = dict(gp_params or {})
 
     def get_session(self, space, service: ThreadService) -> 'BayesSession':
-        return BayesSession(self, space, service)
+        pass
 
 
 class BayesSession(BaseSession):
@@ -106,63 +95,22 @@ class BayesSession(BaseSession):
 
     @property
     def opt_direction(self) -> OptimizeDirection:
-        return self.__algorithm.opt_direction
+        pass
 
     def _direction_postprocess(self, v):
-        if self.opt_direction == OptimizeDirection.MAXIMIZE:
-            return v
-        elif self.opt_direction == OptimizeDirection.MINIMIZE:
-            return -v
-        else:
-            assert False, f'Unknown optimization direction - {self.opt_direction!r}.'  # pragma: no cover
+        pass
 
     def _create_new_sample(self) -> np.ndarray:
-        with self._fit_sample_lock:
-            if self._is_fitted.is_set():  # a new suggested sample
-                # noinspection PyArgumentList
-                return acq_max(
-                    ac=self._util.utility,
-                    gp=self._opt_regressor,
-                    y_max=self._space_target.max(),
-                    bounds=self._space_bounds,
-                    random_state=self._random,
-                )
-
-            else:  # a new random sample
-                data = np.empty((1, self._space_dim))
-                for col, (lower, upper) in enumerate(self._space_bounds):
-                    data.T[col] = self._random.uniform(lower, upper, size=1)
-                return data.ravel()
+        pass
 
     def _space_append(self, x: np.ndarray, y: float):
-        self._space_params = np.concatenate([self._space_params, x.reshape(1, -1)])
-        self._space_target = np.concatenate([self._space_target, [y]])
+        pass
 
     def _space_fit(self):
-        self._util.update_params()
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            self._opt_regressor.fit(self._space_params, self._space_target)
+        pass
 
     def _return_on_success(self, task: Task, retval: Any):
-        _, _, (x_probe, ) = task
-        y_value = retval.value
-
-        with self._fit_sample_lock:
-            self._space_append(x_probe, self._direction_postprocess(y_value))
-            _total_count, = self._space_target.shape
-            if (not self._is_fitted.is_set() and _total_count >= self.__algorithm.init_steps) or \
-                    (self._is_fitted.is_set() and _total_count >= self._last_fit_position + self.__algorithm.fit_steps):
-                self._space_fit()
-                self._last_fit_position = _total_count
-                self._is_fitted.set()
+        pass
 
     def _run(self):
-        while self._max_step is None or self._step_count < self._max_step:
-            self._step_count += 1
-            x_probe = self._create_new_sample()
-            x_actual = tuple(func(xv) for xv, func in zip(x_probe, self._pfuncs))
-            try:
-                self._put_via_space(x_actual, (x_probe, ))
-            except ServiceNoLongerAccept:
-                break
+        pass

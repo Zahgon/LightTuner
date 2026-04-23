@@ -25,7 +25,7 @@ class BaseAlgorithm:
 
     @classmethod
     def algorithm_name(cls):
-        return inflection.underscore(cls.__name__).replace('_', ' ').strip()
+        pass
 
 
 @unique
@@ -49,19 +49,14 @@ class BaseSession:
 
     @property
     def vsp(self) -> Tuple[HyperValue, ...]:
-        return self.__svalues
+        pass
 
     @property
     def state(self) -> SessionState:
-        with self.__state_lock:
-            return self.__state
+        pass
 
     def __actual_return(self, task: Task, result: Result):
-        self._return(task, result)
-        if result.ok:
-            self._return_on_success(task, result.retval)
-        else:
-            self._return_on_failed(task, result.error)
+        pass
 
     def _return(self, task: Task, result: Result):
         pass
@@ -83,20 +78,13 @@ class BaseSession:
     def _put_via_space(
         self, vp: Tuple[Any, ...], attachment: Optional[Tuple[Any, ...]] = None, *, timeout: Optional[float] = None
     ):
-        self.put(self.__sfunc(*vp), attachment, timeout=timeout)
+        pass
 
     def _run(self):
         raise NotImplementedError  # pragma: no cover
 
     def __actual_run(self):
-        try:
-            self._run()
-        except BaseException as err:
-            self.__error = err
-        finally:
-            self.__service.shutdown()
-            with self.__state_lock:
-                self.__state = SessionState.DEAD
+        pass
 
     @property
     def error(self) -> Optional[BaseException]:

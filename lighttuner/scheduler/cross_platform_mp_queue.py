@@ -30,7 +30,7 @@ class SharedCounter(object):
     @property
     def value(self):
         """ Return the value of the counter """
-        return self.count.value
+        pass
 
 
 class MPQueue(Queue):
@@ -83,8 +83,8 @@ class MPQueue(Queue):
 
     def qsize(self):
         """ Reliable implementation of multiprocessing.Queue.qsize() """
-        return self.size.value
+        pass
 
     def empty(self):
         """ Reliable implementation of multiprocessing.Queue.empty() """
-        return not self.qsize()
+        pass

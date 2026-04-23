@@ -19,16 +19,16 @@ class ContinuousSpace(BaseSpace):
 
     @property
     def lbound(self) -> float:
-        return self.__lower
+        pass
 
     @property
     def ubound(self) -> float:
-        return self.__upper
+        pass
 
     @property
     def length(self) -> float:
-        return self.__upper - self.__lower
+        pass
 
     @property
     def count(self):
-        return None
+        pass

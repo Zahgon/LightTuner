@@ -5,12 +5,7 @@ _EventType = Union[Type[Enum], list, tuple]
 
 
 def _auto_members(events: _EventType):
-    if isinstance(events, type) and issubclass(events, Enum):
-        return list(events.__members__.values())
-    elif isinstance(events, (list, tuple)):
-        return list(events)
-    else:
-        raise TypeError(f'Invalid event set - {repr(events)}.')
+    pass
 
 
 class EventModel:
@@ -28,9 +23,7 @@ class EventModel:
         self.__listeners: Dict[Any, Dict[str, Callable]] = {event: {} for event in _auto_members(events)}
 
     def _event(self, event) -> Dict[str, Callable]:
-        if event not in self.__listeners:
-            raise KeyError(f'Event {repr(event)} not found.')
-        return self.__listeners[event]
+        pass
 
     def bind(self, event, callback: Callable, name: str = None):
         """
@@ -41,7 +34,7 @@ class EventModel:
         :param name: Name of this callback, default is ``None`` which means the name of given ``callback`` \
             will be used as name.
         """
-        self._event(event)[name or callback.__name__] = callback
+        pass
 
     def unbind(self, event, name: Union[str, Callable]):
         """
@@ -50,9 +43,7 @@ class EventModel:
         :param event: Event to be unbound from.
         :param name: Name of the callback, if a callable object is given, its name will be used.
         """
-        if callable(name):
-            name = name.__name__
-        del self._event(event)[name]
+        pass
 
     def unbind_all(self, event):
         """
@@ -60,7 +51,7 @@ class EventModel:
 
         :param event: Event to be unbound from.
         """
-        self._event(event).clear()
+        pass
 
     def trigger(self, event, *args, **kwargs):
         """
@@ -70,5 +61,4 @@ class EventModel:
         :param args: Positional arguments for callback functions.
         :param kwargs: Key-value arguments for callback functions.
         """
-        for _, callback in self._event(event).items():
-            callback(*args, **kwargs)
+        pass

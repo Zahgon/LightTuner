@@ -46,4 +46,4 @@ def randint(start, end) -> HyperValue:
 
 
 def randn(mu=0.0, sigma=1.0):
-    return uniform(0.0, 1.0) >> partial(l2normal, mu=mu, sigma=sigma)
+    pass

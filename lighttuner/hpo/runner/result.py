@@ -9,25 +9,25 @@ from ..utils import is_function
 class _ResultExpression(GeneralExpression):
 
     def is_(self, obj):
-        return self._func(lambda x, y: x is y, self, obj)
+        pass
 
     def len(self):
-        return self._func(len, self)
+        pass
 
     def abs(self):
-        return self._func(abs, self)
+        pass
 
     def isinstance_(self, obj):
-        return self._func(isinstance, self, raw(obj) if isinstance(obj, type) else obj)
+        pass
 
     def sum(self):
-        return self._func(sum, self)
+        pass
 
     def mean(self):
         return self._func(lambda x: float(statistics.mean(x)), self)
 
     def stdev(self):
-        return self._func(statistics.stdev, self)
+        pass
 
 
 R = _ResultExpression()

@@ -26,7 +26,7 @@ class RandomAlgorithm(BaseAlgorithm):
         self.max_steps = max_steps
 
     def get_session(self, space, service: ThreadService) -> 'RandomSession':
-        return RandomSession(self, space, service)
+        pass
 
 
 class NoMoreRandomSample(Exception):
@@ -48,40 +48,16 @@ class RandomSession(BaseSession):
             self._exist_pairs: Optional[Set] = None
 
     def _random_hyper_value(self, hv: HyperValue):
-        return hv.trans(random_space_value(hv.space, self.__algorithm.random))
+        pass
 
     def _create_one_sample(self) -> Tuple[Any, ...]:
-        return tuple(self._random_hyper_value(hv) for hv in self.vsp)
+        pass
 
     def _create_new_sample(self) -> Tuple[Any, ...]:
-        if self._limited_space:
-            if len(self._exist_pairs) < self._total_pairs:
-                while True:
-                    _sample = self._create_one_sample()
-                    if _sample not in self._exist_pairs:
-                        self._exist_pairs.add(_sample)
-                        return _sample
-            else:
-                raise NoMoreRandomSample(
-                    f'All {plural_word(self._total_pairs, "sample")} iterated, '
-                    f'no more random sample can be provided.'
-                )
-        else:
-            return self._create_one_sample()
+        pass
 
     def _return_on_success(self, task: Task, retval: Any):
         pass
 
     def _run(self):
-        _step_count, _max_step = 0, self.__algorithm.max_steps
-        while _max_step is None or _step_count < _max_step:
-            _step_count += 1
-            try:
-                _sample: Tuple[Any, ...] = self._create_new_sample()
-            except NoMoreRandomSample:  # all the samples have been run out
-                break
-
-            try:
-                self._put_via_space(_sample)
-            except ServiceNoLongerAccept:  # service is down
-                break
+        pass

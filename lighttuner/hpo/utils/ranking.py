@@ -28,13 +28,7 @@ class RankList(_MetaSequence):
             self.__init(init or [])
 
     def __init(self, items):
-        _actual = []
-        for item in items:
-            self._max_id += 1
-            _actual_item = (self.__key(item), self._max_id, item)
-            _actual.append(_actual_item)
-
-        self.__rows = sorted(_actual)[:self.__capacity]
+        pass
 
     def append(self, item):
         self._max_id += 1

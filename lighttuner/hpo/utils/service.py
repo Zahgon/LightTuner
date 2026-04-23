@@ -54,7 +54,7 @@ class ThreadService(metaclass=ABCMeta):
 
     @property
     def state(self) -> ServiceState:
-        return self._state
+        pass
 
     @property
     def error(self) -> Optional[BaseException]:
@@ -71,11 +71,7 @@ class ThreadService(metaclass=ABCMeta):
 
         @wraps(method)
         def _new_method(*args, **kwargs):
-            try:
-                return method(*args, **kwargs)
-            except BaseException as err:
-                self._shutdown_due_to_error(err)
-                raise err
+            pass
 
         return _new_method
 
@@ -134,13 +130,7 @@ class ThreadService(metaclass=ABCMeta):
             raise _busy_err
 
     def __shutdown(self, already_closing: Event):
-        self._state = ServiceState.CLOSING
-        already_closing.set()
-        self._exec_pool.shutdown(True)
-        self._callback_pool.shutdown(True)
-        self._event_pool.shutdown(True)
-        self._state = ServiceState.DEAD
-        self._close_event.set()
+        pass
 
     def shutdown(self, wait: bool = False):
         with self._state_lock:
@@ -155,30 +145,7 @@ class ThreadService(metaclass=ABCMeta):
 
     # execution part
     def __actual_exec(self, task: _TaskType, fn_callback: Optional[_TaskCallBackType]):
-        try:
-            self._before_exec(task)
-
-            try:
-                _retval = self._exec(task)
-            except BaseException as err:
-                _result = Result(False, None, err)
-            else:
-                _result = Result(True, _retval, None)
-
-            self._after_exec(task, _result)
-
-        finally:
-            with self._state_lock:
-                self._running_count -= 1
-
-        @wraps(fn_callback)
-        def _actual_callback(*args, **kwargs):
-            if fn_callback is not None:
-                fn_callback(*args, **kwargs)
-            self._event_pool.submit(self._error_wrap(self._after_callback), task, _result)
-
-        self._callback_pool.submit(self._error_wrap(_actual_callback), task, _result)
-        self._event_pool.submit(self._error_wrap(self._after_sentback), task, _result)
+        pass
 
     @abstractmethod
     def _before_exec(self, task: _TaskType):

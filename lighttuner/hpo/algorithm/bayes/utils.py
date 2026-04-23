@@ -78,46 +78,22 @@ class UtilityFunction:
             self.kind = kind
 
     def update_params(self):
-        self._iters_counter += 1
-        if self._kappa_decay < 1 and self._iters_counter > self._kappa_decay_delay:
-            self.kappa *= self._kappa_decay
+        pass
 
     def utility(self, x, gp, y_max):
-        if self.kind == 'ucb':
-            return self._ucb(x, gp, self.kappa)
-        elif self.kind == 'ei':
-            return self._ei(x, gp, y_max, self.xi)
-        elif self.kind == 'poi':
-            return self._poi(x, gp, y_max, self.xi)
-        else:
-            raise ValueError(f'Unknown kind - {self.kind!r}.')  # pragma: no cover
+        pass
 
     @staticmethod
     def _ucb(x, gp, kappa):
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            mean, std = gp.predict(x, return_std=True)
-
-        return mean + kappa * std
+        pass
 
     @staticmethod
     def _ei(x, gp, y_max, xi):
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            mean, std = gp.predict(x, return_std=True)
-
-        a = (mean - y_max - xi)
-        z = a / std
-        return a * norm.cdf(z) + std * norm.pdf(z)
+        pass
 
     @staticmethod
     def _poi(x, gp, y_max, xi):
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            mean, std = gp.predict(x, return_std=True)
-
-        z = (mean - y_max - xi) / std
-        return norm.cdf(z)
+        pass
 
 
 def ensure_rng(state=None):

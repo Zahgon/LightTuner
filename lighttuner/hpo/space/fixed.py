@@ -20,8 +20,8 @@ class FixedSpace(BaseSpace):
 
     @property
     def length(self) -> int:
-        return self.__n
+        pass
 
     @property
     def count(self) -> int:
-        return self.__n
+        pass

@@ -29,16 +29,16 @@ class SeparateSpace(BaseSpace):
 
     @property
     def end(self) -> float:
-        return self.__end
+        pass
 
     @property
     def step(self) -> float:
-        return self.__step
+        pass
 
     @property
     def length(self) -> float:
-        return self.__end - self.__start
+        pass
 
     @property
     def count(self) -> int:
-        return self.__r + 1
+        pass

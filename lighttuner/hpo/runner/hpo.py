@@ -35,16 +35,16 @@ class HpoFunc:
         return self.__func(*args, **kwargs)
 
     def search(self, algo_cls: Type[BaseAlgorithm], silent: bool = False) -> ParallelSearchRunner:
-        return ParallelSearchRunner(algo_cls, self.__func, silent)
+        pass
 
     def random(self, silent: bool = False) -> _RandomRunner:
         return _RandomRunner(self.__func, silent)
 
     def grid(self, silent: bool = False) -> _GridRunner:
-        return _GridRunner(self.__func, silent)
+        pass
 
     def bayes(self, silent: bool = False) -> _BayesRunner:
-        return _BayesRunner(self.__func, silent)
+        pass
 
     def __repr__(self):
         return f'<{type(self).__name__} of {self.__func!r}>'
